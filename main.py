@@ -18,6 +18,7 @@ def main() -> None:
     assert MIN_LEN <= len(word) <= MAX_LEN, "entry must be 1-30 chars"
     assert word and not word.isspace(), "entry must not be whitespace-only"
     assert len(word.split()) == 1, "entry must be a single word"
+    assert word.isalpha(), "entry must be letters only, no digits or punctuation"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(word)
